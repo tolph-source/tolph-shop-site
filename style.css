@@ -1,0 +1,304 @@
+/* Tolph Shop — site statique. Polices système, aucune ressource externe. */
+
+:root {
+  --emeraude: #0F5A45;
+  --emeraude-nuit: #06241C;
+  --or: #F5C451;
+  --fond: #F6F8F5;
+  --carte: #FFFFFF;
+  --texte: #0B2A21;
+  --texte-doux: #3B5248;
+  --bordure: #D5DED8;
+  --pied-texte: #DCE8E2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--emeraude);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+.bouton:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+}
+
+.lien-evitement:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--carte);
+  padding: .5rem .75rem;
+}
+
+/* En-tête */
+
+.entete {
+  background: var(--emeraude-nuit);
+  color: #FFFFFF;
+}
+
+.entete-int {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: .875rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+
+.marque svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  font-size: .9375rem;
+}
+
+.nav a {
+  color: #FFFFFF;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--or);
+  font-weight: 600;
+}
+
+/* Contenu */
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin: .25rem 0 .5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 2rem 0 .5rem;
+  color: var(--emeraude);
+}
+
+h3 {
+  font-size: 1.0625rem;
+  margin: 1.25rem 0 .25rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 .875rem;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: .375rem;
+}
+
+.date {
+  color: var(--texte-doux);
+  font-size: .9375rem;
+  margin-bottom: 1.25rem;
+}
+
+.chapeau {
+  font-size: 1.125rem;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 1rem 1.125rem;
+  margin: 1rem 0;
+}
+
+.carte > :last-child {
+  margin-bottom: 0;
+}
+
+.carte h2:first-child,
+.carte h3:first-child {
+  margin-top: 0;
+}
+
+.encadre {
+  border-left: 4px solid var(--or);
+  background: var(--carte);
+  padding: .75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.encadre > :last-child {
+  margin-bottom: 0;
+}
+
+.sommaire {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: .875rem 1.125rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.sommaire p {
+  font-weight: 600;
+  margin-bottom: .375rem;
+}
+
+.sommaire ol {
+  margin: 0;
+}
+
+.atouts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .625rem;
+}
+
+.atouts li {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: .75rem 1rem;
+  margin: 0;
+}
+
+.atouts strong {
+  display: block;
+  color: var(--emeraude);
+}
+
+@media (min-width: 36rem) {
+  .atouts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bouton {
+  display: inline-block;
+  background: var(--or);
+  color: var(--emeraude-nuit);
+  font-weight: 700;
+  text-decoration: none;
+  padding: .75rem 1.25rem;
+  border-radius: 999px;
+  min-height: 44px;
+}
+
+.bouton:hover {
+  background: #FFD978;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.25rem 0;
+}
+
+.modele {
+  background: var(--fond);
+  border: 1px dashed var(--bordure);
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+}
+
+.modele p {
+  margin-bottom: .375rem;
+}
+
+/* Pied de page */
+
+.pied {
+  background: var(--emeraude-nuit);
+  color: var(--pied-texte);
+  font-size: .9375rem;
+}
+
+.pied-int {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.pied h2 {
+  color: var(--or);
+  font-size: 1rem;
+  margin: 0 0 .5rem;
+}
+
+.pied a {
+  color: #FFFFFF;
+}
+
+.pied ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pied .mentions {
+  margin: 1rem 0 0;
+}
